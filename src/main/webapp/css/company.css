@@ -1,0 +1,117 @@
+
+
+body {
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Mandatory स्टार के लिए CSS */
+    .required-label::after {
+        content: " *";
+        color: red;
+        font-weight: bold;
+    }
+    
+    /* एरर मैसेज को सुंदर दिखाने के लिए */
+    .error-msg {
+        color: #dc3545;
+        font-size: 0.8rem;
+        display: block;
+        margin-top: 2px;
+    }
+    
+    .required-star {
+        color: red;
+        font-weight: bold;
+    }
+    .error-msg {
+        color: #dc3545;
+        font-size: 0.8rem;
+    }
+
+
+.form-container {
+    width: 65%;
+    max-width: 900px;
+    margin: 10px auto; 
+    padding: 15px 25px; 
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 22px;
+    border-bottom: 2px solid #28a745;
+    padding-bottom: 5px;
+}
+
+h3 {
+    color: #27ae60;
+    border-left: 4px solid #27ae60;
+    padding-left: 10px;
+    margin-top: 15px; 
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+}
+
+td {
+    padding: 4px 8px; 
+    font-size: 14px;
+    color: #333;
+}
+
+
+.input-field {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+.input-field:focus {
+    border-color: #28a745;
+    outline: none;
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.2);
+}
+
+.error-msg {
+    color: #d9534f;
+    font-size: 11px;
+    font-weight: bold;
+    display: block;
+}
+
+.btn-submit {
+    width: 200px;
+    padding: 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #218838;
+}
+
+hr {
+    margin: 10px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+    http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+
+	<bean id="agentValidator" class="com.example.validator.AgentValidator" />
+	<bean id="companyValidator" class="com.example.validator.CompanyValidator" />
+
+	<bean id="messageSource" class="org.springframework.context.support.ResourceBundleMessageSource">
+		<property name="basenames">
+			<list>
+				<value>agents</value>
+				<value>messages</value>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="agentRegistrationController" class="com.example.controller.AgentRegistrationController">
+		<property name="agentService" ref="agentService" />
+		<property name="commandClass" value="com.example.model.Agent" />
+		<property name="commandName" value="agent" />
+		<property name="formView" value="agentRegistrationForm" />
+		<property name="successView" value="redirect:viewAgents.htm" />
+		<property name="validator" ref="agentValidator" />
+	</bean>
+
+	<bean id="viewAgentsController" class="com.example.controller.ViewAgentsController">
+		<property name="agentService" ref="agentService" />
+	</bean>
+
+	<bean id="deleteAgentController" class="com.example.controller.DeleteAgentController">
+		<property name="agentService" ref="agentService" />
+	</bean>
+
+	<bean id="companyRegistrationController" class="com.example.controller.CompanyRegistrationController">
+		<property name="agentService" ref="agentService" />
+		<property name="codeSetService" ref="codeSetService" />
+		<property name="companyRegistrationService" ref="companyRegistrationService" />
+		<property name="commandClass" value="com.example.model.CompanyRegistrationFormWrapper" />
+		<property name="commandName" value="regForm" />
+		<property name="formView" value="companyRegistrationForm" />
+		<property name="successView" value="companyRegistrationSuccess" />
+		<property name="validator" ref="companyValidator" />
+	</bean>
+
+	<bean id="viewCompaniesController" class="com.example.controller.ViewCompaniesController">
+		<property name="companyRegistrationService" ref="companyRegistrationService" />
+	</bean>
+
+	<bean id="deleteCompanyController" class="com.example.controller.CompanyDeleteController">
+		<property name="companyRegistrationService" ref="companyRegistrationService" />
+	</bean>
+
+	<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+		<property name="mappings">
+			<props>
+				<prop key="/registerAgent.htm">agentRegistrationController</prop>
+				<prop key="/viewAgents.htm">viewAgentsController</prop>
+				<prop key="/editAgent.htm">agentRegistrationController</prop>
+				<prop key="/deleteAgent.htm">deleteAgentController</prop>
+				<prop key="/registerCompany.htm">companyRegistrationController</prop>
+				<prop key="/viewCompanies.htm">viewCompaniesController</prop>
+				<prop key="/editCompany.htm">companyRegistrationController</prop>
+				<prop key="/deleteCompany.htm">deleteCompanyController</prop>
+			</props>
+		</property>
+	</bean>
+
+	<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+		<property name="prefix" value="/WEB-INF/jsp/" />
+		<property name="suffix" value=".jsp" />
+	</bean>
+</beans>

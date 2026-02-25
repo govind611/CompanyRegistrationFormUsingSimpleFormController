@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+http://www.springframework.org/schema/context http://www.springframework.org/
+schema/context/spring-context-2.5.xsd">
+
+	<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://localhost:3306/companyRegistrationForm" />
+		<property name="username" value="root" />
+		<property name="password" value="GovindJangid@1997" />
+	</bean>
+
+	<bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="dataSource" />
+	</bean>
+
+	<bean id="agentRepo" class="com.example.repository.AgentRepoImpl">
+		<!-- <property name="dataSource" ref="dataSource" /> -->
+		<property name="jdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+
+	<bean id="companyRegistrationRepo" class="com.example.repository.CompanyRegistrationRepoImpl">
+	<!-- 	<property name="dataSource" ref="dataSource" /> -->
+	<property name="jdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+
+	<bean id="companyAddressRepo" class="com.example.repository.CompanyAddressRepoImpl">
+		<!-- <property name="dataSource" ref="dataSource" /> -->
+		<property name="jdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+
+	<bean id="codeSetRepo" class="com.example.repository.CodeSetRepoImpl">
+		<property name="jdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+	
+	
+	<bean id="agentService" class="com.example.service.AgentServiceImpl">
+		<property name="agentRepo" ref="agentRepo" />
+	</bean>
+
+	<bean id="codeSetService" class="com.example.service.CodeSetServiceImpl">
+		<property name="codeSetRepo" ref="codeSetRepo" />
+	</bean>
+
+	<bean id="companyRegistrationService" class="com.example.service.CompanyRegistrationServiceImpl">
+		<property name="companyRegistrationRepo" ref="companyRegistrationRepo" />
+		<property name="companyAddressRepo" ref="companyAddressRepo" />
+	</bean>
+</beans>
